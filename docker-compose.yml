@@ -1,0 +1,13 @@
+services:
+  app:
+    build: .
+    ports:
+      - "127.0.0.1:8000:8000"
+    environment:
+      BYTEWORKS_DATA_DIR: /app/storage
+      BYTEWORKS_SECURE_COOKIES: "0"
+    volumes:
+      - byteworks-data:/app/storage
+    restart: unless-stopped
+volumes:
+  byteworks-data:

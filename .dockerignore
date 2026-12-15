@@ -1,0 +1,16 @@
+.git
+.venv
+**/__pycache__
+data/*.db*
+data/resumes/*
+storage
+data/models/
+preview-data/
+fresh-data/
+*.db
+*.db-*
+*.sqlite
+*.sqlite3
+.env
+.env.*
+.cloudflared/

@@ -1,0 +1,1 @@
+Synthetic resume for demonstration. Skills: Python, SQL, ML, deep learning, pandas, Git.

@@ -1,0 +1,27 @@
+skill,aliases
+Python,python
+SQL,sql|postgresql|mysql|sqlite
+Machine Learning,machine learning|ml
+Deep Learning,deep learning|neural networks|neural network
+Data Analysis,data analysis|data analytics|pandas
+Git,git|github|gitlab
+Docker,docker|containerization
+Linux,linux|ubuntu
+CI/CD,ci/cd|continuous integration|continuous delivery|continuous deployment
+Kubernetes,kubernetes|k8s
+Cloud Computing,cloud computing|aws|azure|gcp|google cloud
+Terraform,terraform|infrastructure as code
+Monitoring,monitoring|prometheus|grafana
+Agile,agile|scrum|kanban
+Project Management,project management|project planning
+Requirements Analysis,requirements analysis|business analysis|requirements gathering
+SDLC,sdlc|software development life cycle
+Jira,jira
+Testing,testing|qa|quality assurance|unit tests|unit testing
+Debugging,debugging|debugger|troubleshooting
+Networking,networking|tcp/ip|dns
+Incident Management,incident management|incident response
+Technical Support,technical support|help desk|service desk
+Java,java
+JavaScript,javascript|js|typescript
+REST API,rest api|restful|rest apis

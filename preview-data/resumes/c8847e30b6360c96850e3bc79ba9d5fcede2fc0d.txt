@@ -1,0 +1,1 @@
+Synthetic demo resume. Skills: Python, SQL, machine learning, pandas, Git. Sample experience only.

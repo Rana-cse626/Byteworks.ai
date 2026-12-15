@@ -1,0 +1,204 @@
+/* Byteworks.ai movement system — progressive CSS-only enhancement.
+   The original visual theme, layout, score values and keyboard controls remain
+   unchanged. Motion is finite and omitted for reduced-motion preferences. */
+:root {
+  --bw-motion: cubic-bezier(.2,.7,.2,1);
+  --bw-motion-fast: 170ms;
+  --bw-motion-enter: 420ms;
+}
+@property --bw-ring-progress {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 0%;
+}
+@keyframes bw-rise {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes bw-slide-in {
+  from { opacity: 0; transform: translateX(15px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+@keyframes bw-badge-in {
+  from { opacity: 0; transform: translateY(7px) rotate(-8deg); }
+  to { opacity: 1; transform: translateY(0) rotate(-5deg); }
+}
+@keyframes bw-fill {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+@keyframes bw-ring-fill {
+  from { --bw-ring-progress: 0%; }
+  to { --bw-ring-progress: var(--pct,0%); }
+}
+@keyframes bw-check-in {
+  from { opacity: .5; transform: scale(.78); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+/* Use preference media queries, not JavaScript or viewport-dependent hiding.
+   Backwards fill affects only the brief entry delay; the finished layout
+   belongs to style.css and can still respond to hover and focus. */
+@media (prefers-reduced-motion: no-preference) {
+  .header .brand img {
+    transition: transform var(--bw-motion-fast) var(--bw-motion), filter var(--bw-motion-fast);
+  }
+  .header .brand:hover img {
+    filter: brightness(1.09);
+    transform: translateY(-1px);
+  }
+  .header nav a {
+    position: relative;
+    transition: color var(--bw-motion-fast);
+  }
+  .header nav a::after {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    bottom: -5px;
+    height: 2px;
+    background: #e9ac58;
+    border-radius: 2px;
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform var(--bw-motion-fast) var(--bw-motion);
+  }
+  .header nav a:hover::after,
+  .header nav a:focus-visible::after {
+    transform: scaleX(1);
+  }
+
+  .hero-inner > div:first-child > .eyebrow,
+  .hero h1,
+  .hero-inner > div:first-child > p,
+  .hero-buttons,
+  .hero-proof,
+  .section-head,
+  .page-heading,
+  .shell > .panel,
+  .shell > .split,
+  .wide-left > div > .panel,
+  .wide-left > aside > .panel,
+  .auth-card,
+  .auth-aside {
+    animation: bw-rise var(--bw-motion-enter) var(--bw-motion) backwards;
+  }
+  .hero h1 { animation-delay: 60ms; }
+  .hero-inner > div:first-child > p { animation-delay: 100ms; }
+  .hero-buttons { animation-delay: 140ms; }
+  .hero-proof { animation-delay: 180ms; }
+  .hero-visual {
+    animation: bw-slide-in 550ms var(--bw-motion) 80ms backwards;
+  }
+  .preview-badge {
+    animation: bw-badge-in 400ms var(--bw-motion) 220ms backwards;
+  }
+  .preview-row {
+    animation: bw-rise 300ms var(--bw-motion) backwards;
+  }
+  .preview-row:nth-of-type(3) { animation-delay: 170ms; }
+  .preview-row:nth-of-type(4) { animation-delay: 215ms; }
+  .preview-row:nth-of-type(5) { animation-delay: 260ms; }
+
+  .jobs-grid > .job-card,
+  .metrics > .metric,
+  .steps > .step,
+  .recruit-steps > .recruit-step,
+  .ai-metrics > div,
+  .invitation-list > .invitation-row {
+    animation: bw-rise 380ms var(--bw-motion) backwards;
+  }
+  .jobs-grid > :nth-child(2),
+  .metrics > :nth-child(2),
+  .steps > :nth-child(2),
+  .recruit-steps > :nth-child(2),
+  .ai-metrics > :nth-child(2),
+  .invitation-list > :nth-child(2) { animation-delay: 45ms; }
+  .jobs-grid > :nth-child(3),
+  .metrics > :nth-child(3),
+  .steps > :nth-child(3),
+  .recruit-steps > :nth-child(3),
+  .ai-metrics > :nth-child(3),
+  .invitation-list > :nth-child(3) { animation-delay: 90ms; }
+  .jobs-grid > :nth-child(4),
+  .metrics > :nth-child(4),
+  .recruit-steps > :nth-child(4),
+  .ai-metrics > :nth-child(4),
+  .invitation-list > :nth-child(4) { animation-delay: 135ms; }
+
+  /* The existing inline width/percentage is the source of truth.
+     Animate the bar's presentation, never the actual value. */
+  .track > span,
+  .chart-track > i {
+    transform-origin: left center;
+    animation: bw-fill 680ms var(--bw-motion) 100ms backwards;
+  }
+  .chart-row:nth-child(2) .chart-track > i { animation-delay: 130ms; }
+  .chart-row:nth-child(3) .chart-track > i { animation-delay: 160ms; }
+  .chart-row:nth-child(4) .chart-track > i { animation-delay: 190ms; }
+  .chart-row:nth-child(5) .chart-track > i { animation-delay: 220ms; }
+  .ring {
+    --bw-ring-progress: var(--pct,0%);
+    background: conic-gradient(#547e58 var(--bw-ring-progress), #e9e6d9 0);
+    animation: bw-ring-fill 950ms var(--bw-motion) 110ms backwards;
+  }
+  .notice { animation: bw-rise 260ms var(--bw-motion) backwards; }
+  .recruit-step.complete .step-num,
+  .skill-check input:checked {
+    animation: bw-check-in 220ms var(--bw-motion) backwards;
+  }
+  .btn {
+    transition: transform var(--bw-motion-fast) var(--bw-motion),
+      box-shadow var(--bw-motion-fast), background-color var(--bw-motion-fast),
+      border-color var(--bw-motion-fast), color var(--bw-motion-fast);
+  }
+  .field input,
+  .field select,
+  .field textarea {
+    transition: border-color var(--bw-motion-fast), box-shadow var(--bw-motion-fast);
+  }
+  .field input:focus,
+  .field select:focus,
+  .field textarea:focus {
+    border-color: #71906c;
+    box-shadow: 0 0 0 3px #dcebdc;
+  }
+  .job-card,
+  .metric,
+  .step,
+  .invitation-row {
+    transition: transform var(--bw-motion-fast) var(--bw-motion),
+      box-shadow var(--bw-motion-fast), border-color var(--bw-motion-fast);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .job-card:hover,
+    .metric:hover,
+    .step:hover {
+      transform: translateY(-3px);
+      border-color: #c4d2bd;
+      box-shadow: 0 13px 32px #2d36231a;
+    }
+    .invitation-row:hover {
+      border-color: #a6bd98;
+      box-shadow: 0 5px 18px #2d36231a;
+    }
+    .btn:not(:disabled):hover { box-shadow: 0 5px 13px #20271f20; }
+    .table-scroll tbody tr { transition: background-color var(--bw-motion-fast); }
+    .table-scroll tbody tr:hover { background-color: #f2f5eb; }
+  }
+  .btn:not(:disabled):active { transform: translateY(1px) scale(.98); box-shadow: none; }
+}
+
+/* Disable the original style.css hover movement as well, preserving focus rings,
+   colors, functionality and final score values. */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+    scroll-behavior: auto !important;
+  }
+  .btn:hover, .btn:active { transform: none; }
+}
